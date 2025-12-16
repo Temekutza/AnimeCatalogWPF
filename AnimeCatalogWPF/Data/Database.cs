@@ -29,6 +29,7 @@ WHERE table_schema = DATABASE()
             }
         }
 
+<<<<<<< HEAD
         private bool TableExists(MySqlConnection conn, string table)
         {
             const string sql = @"SELECT COUNT(*)
@@ -43,6 +44,8 @@ WHERE table_schema = DATABASE()
             }
         }
 
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
         private static string Sha256Hex(string text)
         {
             // Совместимо с MySQL SHA2(..., 256): hex-string
@@ -214,6 +217,7 @@ WHERE table_schema = DATABASE()
             return list;
         }
 
+<<<<<<< HEAD
         public List<Studio> GetStudios()
         {
             var list = new List<Studio>();
@@ -237,6 +241,8 @@ WHERE table_schema = DATABASE()
             return list;
         }
 
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
         public List<Anime> GetAnimeList()
         {
             var list = new List<Anime>();
@@ -247,13 +253,18 @@ WHERE table_schema = DATABASE()
 
                 var hasGenreId = ColumnExists(conn, "anime", "genre_id");
                 var hasRatingId = ColumnExists(conn, "anime", "rating_id");
+<<<<<<< HEAD
                 var hasStudioId = ColumnExists(conn, "anime", "studio_id");
                 var hasImagePath = ColumnExists(conn, "anime", "image_path");
                 var hasStudiosTable = TableExists(conn, "studios");
+=======
+                var hasImagePath = ColumnExists(conn, "anime", "image_path");
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
 
                 // Новая схема: anime.genre_id + anime.rating_id + JOIN на справочники
                 var sql = (hasGenreId && hasRatingId)
                     ? (hasImagePath
+<<<<<<< HEAD
                         ? (hasStudioId
                             ? @"SELECT a.id, a.title, a.genre_id, g.name AS genre_name, a.episodes, a.rating_id, r.value AS rating_value, a.year, a.image_path, a.studio_id, s.name AS studio_name
 FROM anime a
@@ -262,10 +273,19 @@ LEFT JOIN ratings r ON r.id = a.rating_id
 LEFT JOIN studios s ON s.id = a.studio_id
 ORDER BY a.id DESC;"
                             : @"SELECT a.id, a.title, a.genre_id, g.name AS genre_name, a.episodes, a.rating_id, r.value AS rating_value, a.year, a.image_path
+=======
+                        ? @"SELECT a.id, a.title, a.genre_id, g.name AS genre_name, a.episodes, a.rating_id, r.value AS rating_value, a.year, a.image_path
+FROM anime a
+LEFT JOIN genres g ON g.id = a.genre_id
+LEFT JOIN ratings r ON r.id = a.rating_id
+ORDER BY a.id DESC;"
+                        : @"SELECT a.id, a.title, a.genre_id, g.name AS genre_name, a.episodes, a.rating_id, r.value AS rating_value, a.year
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
 FROM anime a
 LEFT JOIN genres g ON g.id = a.genre_id
 LEFT JOIN ratings r ON r.id = a.rating_id
 ORDER BY a.id DESC;")
+<<<<<<< HEAD
                         : (hasStudioId
                             ? @"SELECT a.id, a.title, a.genre_id, g.name AS genre_name, a.episodes, a.rating_id, r.value AS rating_value, a.year, a.studio_id, s.name AS studio_name
 FROM anime a
@@ -284,6 +304,9 @@ FROM anime a
 LEFT JOIN studios s ON s.id = a.studio_id
 ORDER BY a.id DESC;"
                         : "SELECT * FROM anime ORDER BY id DESC;"); // старая схема (genre/rating)
+=======
+                    : "SELECT * FROM anime ORDER BY id DESC;"; // старая схема (genre/rating)
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
 
                 using (var cmd = new MySqlCommand(sql, conn))
                 using (var reader = cmd.ExecuteReader())
@@ -314,11 +337,14 @@ ORDER BY a.id DESC;"
                     var ratingValueOrd = -1;
                     try { ratingValueOrd = reader.GetOrdinal("rating_value"); } catch (IndexOutOfRangeException) { ratingValueOrd = -1; }
 
+<<<<<<< HEAD
                     var studioIdOrd = -1;
                     try { studioIdOrd = reader.GetOrdinal("studio_id"); } catch (IndexOutOfRangeException) { studioIdOrd = -1; }
                     var studioNameOrd = -1;
                     try { studioNameOrd = reader.GetOrdinal("studio_name"); } catch (IndexOutOfRangeException) { studioNameOrd = -1; }
 
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                     var imagePathOrd = -1;
                     try { imagePathOrd = reader.GetOrdinal("image_path"); } catch (IndexOutOfRangeException) { imagePathOrd = -1; }
 
@@ -330,16 +356,22 @@ ORDER BY a.id DESC;"
                         int? ratingId = null;
                         if (ratingIdOrd >= 0 && !reader.IsDBNull(ratingIdOrd)) ratingId = reader.GetInt32(ratingIdOrd);
 
+<<<<<<< HEAD
                         int? studioId = null;
                         if (studioIdOrd >= 0 && !reader.IsDBNull(studioIdOrd)) studioId = reader.GetInt32(studioIdOrd);
 
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                         string genreName = null;
                         if (genreNameOrd >= 0 && !reader.IsDBNull(genreNameOrd)) genreName = reader.GetString(genreNameOrd);
                         else if (genreOrd >= 0 && !reader.IsDBNull(genreOrd)) genreName = reader.GetString(genreOrd);
 
+<<<<<<< HEAD
                         string studioName = null;
                         if (studioNameOrd >= 0 && !reader.IsDBNull(studioNameOrd)) studioName = reader.GetString(studioNameOrd);
 
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                         decimal? ratingValue = null;
                         if (ratingValueOrd >= 0 && !reader.IsDBNull(ratingValueOrd)) ratingValue = Convert.ToDecimal(reader.GetValue(ratingValueOrd));
                         else if (ratingOrd >= 0 && !reader.IsDBNull(ratingOrd)) ratingValue = Convert.ToDecimal(reader.GetValue(ratingOrd));
@@ -350,9 +382,13 @@ ORDER BY a.id DESC;"
                             Title = reader.GetString(titleOrd),
                             GenreId = genreId,
                             RatingId = ratingId,
+<<<<<<< HEAD
                             StudioId = studioId,
                             Genre = genreName,
                             Studio = studioName,
+=======
+                            Genre = genreName,
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                             Episodes = (episodesOrd < 0 || reader.IsDBNull(episodesOrd)) ? (int?)null : reader.GetInt32(episodesOrd),
                             Rating = ratingValue,
                             Year = (yearOrd < 0 || reader.IsDBNull(yearOrd)) ? (int?)null : reader.GetInt32(yearOrd),
@@ -376,13 +412,17 @@ ORDER BY a.id DESC;"
 
                 var hasGenreId = ColumnExists(conn, "anime", "genre_id");
                 var hasRatingId = ColumnExists(conn, "anime", "rating_id");
+<<<<<<< HEAD
                 var hasStudioId = ColumnExists(conn, "anime", "studio_id");
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                 var hasImagePath = ColumnExists(conn, "anime", "image_path");
 
                 string sql;
                 if (hasGenreId && hasRatingId)
                 {
                     sql = hasImagePath
+<<<<<<< HEAD
                         ? (hasStudioId
                             ? @"INSERT INTO anime (title, genre_id, episodes, rating_id, year, image_path, studio_id)
 VALUES (@title, @genre_id, @episodes, @rating_id, @year, @image_path, @studio_id);
@@ -397,11 +437,20 @@ SELECT LAST_INSERT_ID();"
                             : @"INSERT INTO anime (title, genre_id, episodes, rating_id, year)
 VALUES (@title, @genre_id, @episodes, @rating_id, @year);
 SELECT LAST_INSERT_ID();");
+=======
+                        ? @"INSERT INTO anime (title, genre_id, episodes, rating_id, year, image_path)
+VALUES (@title, @genre_id, @episodes, @rating_id, @year, @image_path);
+SELECT LAST_INSERT_ID();"
+                        : @"INSERT INTO anime (title, genre_id, episodes, rating_id, year)
+VALUES (@title, @genre_id, @episodes, @rating_id, @year);
+SELECT LAST_INSERT_ID();";
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                 }
                 else
                 {
                     // старая схема
                     sql = hasImagePath
+<<<<<<< HEAD
                         ? (hasStudioId
                             ? @"INSERT INTO anime (title, genre, episodes, rating, year, image_path, studio_id)
 VALUES (@title, @genre, @episodes, @rating, @year, @image_path, @studio_id);
@@ -416,6 +465,14 @@ SELECT LAST_INSERT_ID();"
                             : @"INSERT INTO anime (title, genre, episodes, rating, year)
 VALUES (@title, @genre, @episodes, @rating, @year);
 SELECT LAST_INSERT_ID();");
+=======
+                        ? @"INSERT INTO anime (title, genre, episodes, rating, year, image_path)
+VALUES (@title, @genre, @episodes, @rating, @year, @image_path);
+SELECT LAST_INSERT_ID();"
+                        : @"INSERT INTO anime (title, genre, episodes, rating, year)
+VALUES (@title, @genre, @episodes, @rating, @year);
+SELECT LAST_INSERT_ID();";
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                 }
 
                 using (var cmd = new MySqlCommand(sql, conn))
@@ -428,13 +485,19 @@ SELECT LAST_INSERT_ID();");
                     {
                         cmd.Parameters.AddWithValue("@genre_id", (object)anime.GenreId ?? DBNull.Value);
                         cmd.Parameters.AddWithValue("@rating_id", (object)anime.RatingId ?? DBNull.Value);
+<<<<<<< HEAD
                         if (hasStudioId) cmd.Parameters.AddWithValue("@studio_id", (object)anime.StudioId ?? DBNull.Value);
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                     }
                     else
                     {
                         cmd.Parameters.AddWithValue("@genre", (object)anime.Genre ?? DBNull.Value);
                         cmd.Parameters.AddWithValue("@rating", (object)anime.Rating ?? DBNull.Value);
+<<<<<<< HEAD
                         if (hasStudioId) cmd.Parameters.AddWithValue("@studio_id", (object)anime.StudioId ?? DBNull.Value);
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                     }
 
                     if (hasImagePath) cmd.Parameters.AddWithValue("@image_path", (object)anime.ImagePath ?? DBNull.Value);
@@ -456,13 +519,17 @@ SELECT LAST_INSERT_ID();");
 
                 var hasGenreId = ColumnExists(conn, "anime", "genre_id");
                 var hasRatingId = ColumnExists(conn, "anime", "rating_id");
+<<<<<<< HEAD
                 var hasStudioId = ColumnExists(conn, "anime", "studio_id");
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                 var hasImagePath = ColumnExists(conn, "anime", "image_path");
 
                 string sql;
                 if (hasGenreId && hasRatingId)
                 {
                     sql = hasImagePath
+<<<<<<< HEAD
                         ? (hasStudioId
                             ? @"UPDATE anime
 SET title=@title, genre_id=@genre_id, episodes=@episodes, rating_id=@rating_id, year=@year, image_path=@image_path, studio_id=@studio_id
@@ -477,10 +544,19 @@ WHERE id=@id;"
                             : @"UPDATE anime
 SET title=@title, genre_id=@genre_id, episodes=@episodes, rating_id=@rating_id, year=@year
 WHERE id=@id;");
+=======
+                        ? @"UPDATE anime
+SET title=@title, genre_id=@genre_id, episodes=@episodes, rating_id=@rating_id, year=@year, image_path=@image_path
+WHERE id=@id;"
+                        : @"UPDATE anime
+SET title=@title, genre_id=@genre_id, episodes=@episodes, rating_id=@rating_id, year=@year
+WHERE id=@id;";
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                 }
                 else
                 {
                     sql = hasImagePath
+<<<<<<< HEAD
                         ? (hasStudioId
                             ? @"UPDATE anime
 SET title=@title, genre=@genre, episodes=@episodes, rating=@rating, year=@year, image_path=@image_path, studio_id=@studio_id
@@ -495,6 +571,14 @@ WHERE id=@id;"
                             : @"UPDATE anime
 SET title=@title, genre=@genre, episodes=@episodes, rating=@rating, year=@year
 WHERE id=@id;");
+=======
+                        ? @"UPDATE anime
+SET title=@title, genre=@genre, episodes=@episodes, rating=@rating, year=@year, image_path=@image_path
+WHERE id=@id;"
+                        : @"UPDATE anime
+SET title=@title, genre=@genre, episodes=@episodes, rating=@rating, year=@year
+WHERE id=@id;";
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                 }
 
                 using (var cmd = new MySqlCommand(sql, conn))
@@ -508,13 +592,19 @@ WHERE id=@id;");
                     {
                         cmd.Parameters.AddWithValue("@genre_id", (object)anime.GenreId ?? DBNull.Value);
                         cmd.Parameters.AddWithValue("@rating_id", (object)anime.RatingId ?? DBNull.Value);
+<<<<<<< HEAD
                         if (hasStudioId) cmd.Parameters.AddWithValue("@studio_id", (object)anime.StudioId ?? DBNull.Value);
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                     }
                     else
                     {
                         cmd.Parameters.AddWithValue("@genre", (object)anime.Genre ?? DBNull.Value);
                         cmd.Parameters.AddWithValue("@rating", (object)anime.Rating ?? DBNull.Value);
+<<<<<<< HEAD
                         if (hasStudioId) cmd.Parameters.AddWithValue("@studio_id", (object)anime.StudioId ?? DBNull.Value);
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                     }
 
                     if (hasImagePath) cmd.Parameters.AddWithValue("@image_path", (object)anime.ImagePath ?? DBNull.Value);

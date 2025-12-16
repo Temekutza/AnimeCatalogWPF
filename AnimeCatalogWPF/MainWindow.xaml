@@ -44,7 +44,10 @@
                 </DataGridTemplateColumn>
                 <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
                 <DataGridTextColumn Header="Жанр" Binding="{Binding Genre}" Width="170"/>
+<<<<<<< HEAD
                 <DataGridTextColumn Header="Студия" Binding="{Binding Studio}" Width="170"/>
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                 <DataGridTextColumn Header="Серии" Binding="{Binding Episodes}" Width="90"/>
                 <DataGridTextColumn Header="Рейтинг" Binding="{Binding Rating}" Width="90"/>
                 <DataGridTextColumn Header="Год" Binding="{Binding Year}" Width="90"/>

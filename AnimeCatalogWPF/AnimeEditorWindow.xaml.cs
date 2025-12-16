@@ -34,15 +34,21 @@ namespace AnimeCatalogWPF
 
                 SelectGenre(original);
                 SelectRating(original);
+<<<<<<< HEAD
                 SelectStudio(original);
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
             }
             else
             {
                 Title = "Добавить аниме";
+<<<<<<< HEAD
                 // Чтобы не сохранялось NULL случайно — выберем первое значение, если список есть
                 if (GenreCombo.Items.Count > 0 && GenreCombo.SelectedIndex < 0) GenreCombo.SelectedIndex = 0;
                 if (RatingCombo.Items.Count > 0 && RatingCombo.SelectedIndex < 0) RatingCombo.SelectedIndex = 0;
                 if (StudioCombo.Items.Count > 0 && StudioCombo.SelectedIndex < 0) StudioCombo.SelectedIndex = 0;
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
             }
         }
 
@@ -52,14 +58,20 @@ namespace AnimeCatalogWPF
             {
                 GenreCombo.ItemsSource = _db.GetGenres();
                 RatingCombo.ItemsSource = _db.GetRatings();
+<<<<<<< HEAD
                 StudioCombo.ItemsSource = _db.GetStudios();
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
             }
             catch
             {
                 // Если таблиц нет/не созданы — просто оставим комбобоксы пустыми
                 GenreCombo.ItemsSource = null;
                 RatingCombo.ItemsSource = null;
+<<<<<<< HEAD
                 StudioCombo.ItemsSource = null;
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
             }
         }
 
@@ -107,6 +119,7 @@ namespace AnimeCatalogWPF
             }
         }
 
+<<<<<<< HEAD
         private void SelectStudio(Anime original)
         {
             var list = StudioCombo.ItemsSource as System.Collections.IEnumerable;
@@ -129,6 +142,8 @@ namespace AnimeCatalogWPF
             }
         }
 
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
         private void BrowseImage_Click(object sender, RoutedEventArgs e)
         {
             var dlg = new OpenFileDialog();
@@ -217,6 +232,7 @@ namespace AnimeCatalogWPF
                 ratingValue = selectedRating.Value;
             }
 
+<<<<<<< HEAD
             int? studioId = null;
             string studioName = null;
             var selectedStudio = StudioCombo.SelectedItem as Studio;
@@ -226,6 +242,8 @@ namespace AnimeCatalogWPF
                 studioName = selectedStudio.Name;
             }
 
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
             int? year = null;
             if (!string.IsNullOrWhiteSpace(YearBox.Text))
             {
@@ -244,9 +262,13 @@ namespace AnimeCatalogWPF
                 Title = title,
                 GenreId = genreId,
                 RatingId = ratingId,
+<<<<<<< HEAD
                 StudioId = studioId,
                 Genre = genreName,
                 Studio = studioName,
+=======
+                Genre = genreName,
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
                 Episodes = episodes,
                 Rating = ratingValue,
                 Year = year,

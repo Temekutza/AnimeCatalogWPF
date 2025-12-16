@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS ratings (
   DEFAULT CHARSET=utf8mb4
   COLLATE=utf8mb4_unicode_ci;
 
+<<<<<<< HEAD
 -- 3) Справочник студий
 CREATE TABLE IF NOT EXISTS studios (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -25,6 +26,8 @@ CREATE TABLE IF NOT EXISTS studios (
   DEFAULT CHARSET=utf8mb4
   COLLATE=utf8mb4_unicode_ci;
 
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
 -- ============================================================
 -- ВАРИАНТ A (проще): пересоздать таблицу anime (данные удалятся)
 -- ============================================================
@@ -37,10 +40,15 @@ CREATE TABLE IF NOT EXISTS studios (
 --     rating_id INT NULL,
 --     year INT NULL,
 --     image_path VARCHAR(255) NULL,
+<<<<<<< HEAD
 --     studio_id INT NULL,
 --     CONSTRAINT fk_anime_genre FOREIGN KEY (genre_id) REFERENCES genres(id),
 --     CONSTRAINT fk_anime_rating FOREIGN KEY (rating_id) REFERENCES ratings(id)
 --     ,CONSTRAINT fk_anime_studio FOREIGN KEY (studio_id) REFERENCES studios(id)
+=======
+--     CONSTRAINT fk_anime_genre FOREIGN KEY (genre_id) REFERENCES genres(id),
+--     CONSTRAINT fk_anime_rating FOREIGN KEY (rating_id) REFERENCES ratings(id)
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
 -- ) ENGINE=InnoDB
 --   DEFAULT CHARSET=utf8mb4
 --   COLLATE=utf8mb4_unicode_ci;
@@ -53,8 +61,12 @@ CREATE TABLE IF NOT EXISTS studios (
 -- 1) Добавим новые колонки (если их нет)
 ALTER TABLE anime
     ADD COLUMN IF NOT EXISTS genre_id INT NULL,
+<<<<<<< HEAD
     ADD COLUMN IF NOT EXISTS rating_id INT NULL,
     ADD COLUMN IF NOT EXISTS studio_id INT NULL;
+=======
+    ADD COLUMN IF NOT EXISTS rating_id INT NULL;
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
 
 -- 2) Заполним справочники из существующих значений
 INSERT IGNORE INTO genres(name)
@@ -82,11 +94,18 @@ WHERE a.rating IS NOT NULL;
 -- Если ругнётся на несовпадающие типы/индексы, скажи — подправлю под твою версию MySQL.
 ALTER TABLE anime
     ADD CONSTRAINT IF NOT EXISTS fk_anime_genre FOREIGN KEY (genre_id) REFERENCES genres(id),
+<<<<<<< HEAD
     ADD CONSTRAINT IF NOT EXISTS fk_anime_rating FOREIGN KEY (rating_id) REFERENCES ratings(id),
     ADD CONSTRAINT IF NOT EXISTS fk_anime_studio FOREIGN KEY (studio_id) REFERENCES studios(id);
+=======
+    ADD CONSTRAINT IF NOT EXISTS fk_anime_rating FOREIGN KEY (rating_id) REFERENCES ratings(id);
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
 
 -- 5) (Опционально) после проверки можно удалить старые колонки:
 -- ALTER TABLE anime DROP COLUMN genre, DROP COLUMN rating;
 
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e

@@ -27,4 +27,7 @@ INSERT INTO users (username, password_hash, role) VALUES
 ON DUPLICATE KEY UPDATE password_hash=VALUES(password_hash), role=VALUES(role);
 
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> a3a5eff19aa7b6ad8fc736530c5e1ca5b760889e
